@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-void: #08090a;
+  --bg-deep: #0e1011;
+  --bg-panel: #151718;
+  --bg-surface: #1c1e20;
+  --bg-hover: #242628;
+  --border-subtle: #2a2d30;
+  --border-active: #3a3d42;
+  --text-primary: #e0d8c8;
+  --text-secondary: #908878;
+  --text-tertiary: #5a5548;
+  --accent-gold: #d4b054;
+  --accent-gold-dim: #9a7e3a;
+  --accent-red: #c06060;
+  --accent-blue: #6090c0;
+  --accent-green: #60a860;
+  --accent-purple: #8a68b0;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-active);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 176, 84, 0.06) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(212, 176, 84, 0.15); }
+  50% { box-shadow: 0 0 16px rgba(212, 176, 84, 0.3); }
+}
+.animate-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
